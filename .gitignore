@@ -1,0 +1,27 @@
+# Visual Studio workspace and user-specific settings
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build and intermediate output
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Tt]est[Rr]esults/
+
+# NuGet packages and generated package files
+packages/
+*.nupkg
+*.snupkg
+
+# Diagnostic and temporary files
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Windows Explorer metadata
+Thumbs.db
+Desktop.ini

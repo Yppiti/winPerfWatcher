@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{DA5931BA-9DD2-4776-978E-1D88C0F1C76A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>perfCheck</RootNamespace>
+    <AssemblyName>Performance Watcher</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>line-chart.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="common\Compute\HealthState.cs" />
+    <Compile Include="common\Compute\UnitFormatter.cs" />
+    <Compile Include="common\Graphical\AccordionDetailsPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\CoreUsageGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\HistoryGraph.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\MetricRow.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\NavigationItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\Render.cs" />
+    <Compile Include="common\Graphical\RoundedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\SplashProgressIndicator.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\StatusSparkline.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\TaskDataGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="common\Graphical\TaskIconCache.cs" />
+    <Compile Include="common\Interface\Attributions.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Components.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Hardware.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Monitoring.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Overview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Pages.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Search.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Shell.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Interface\Tasks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Monitoring\HardwareDetails.cs" />
+    <Compile Include="common\Monitoring\MemoryModuleInfo.cs" />
+    <Compile Include="common\Monitoring\PerformanceSnapshot.cs" />
+    <Compile Include="common\Monitoring\SystemPerformanceMonitor.cs" />
+    <Compile Include="common\Startup\PerformanceStartupContext.cs" />
+    <Compile Include="common\Startup\StartupSplashForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="common\Tasks\RunningTaskInfo.cs" />
+    <Compile Include="common\Tasks\TaskGroupInfo.cs" />
+    <Compile Include="common\Tasks\TaskProcessMonitor.cs" />
+    <Compile Include="mainInterface.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="mainInterface.Designer.cs">
+      <DependentUpon>mainInterface.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="mainInterface.resx">
+      <DependentUpon>mainInterface.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="ATTRIBUTIONS.md" />
+    <None Include="common\README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="line-chart.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
